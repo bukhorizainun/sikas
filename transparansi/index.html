@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIKAS: Kas Masjid Asy-Syukri</title>
+    <meta name="description" content="Laporan kas, infaq, agenda, dan jadwal shalat Masjid Asy-Syukri, Sukawana Asri, Kota Serang." />
+    <meta name="theme-color" content="#0F3B2F" />
+    <meta name="apple-mobile-web-app-title" content="SIKAS" />
+    <meta property="og:title" content="Kas Masjid Asy-Syukri" />
+    <meta property="og:description" content="Laporan kas, infaq, agenda, dan jadwal shalat." />
+    <meta property="og:image" content="https://bukhorizainun.github.io/sikas/assets/ikon-512.png" />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <script>
+      // Ambil data publik lebih dulu pada kunjungan pertama (lihat src/utils/ambilCepat.js)
+      if ('production' !== 'uji') {
+        window.__awal = {}
+        ;['transactions', 'programs', 'agenda'].forEach(function (n) {
+          try { if (localStorage.getItem('sikas-' + n)) return } catch (e) {}
+          var url = 'https://firestore.googleapis.com/v1/projects/sikas-313d3/databases/(default)/documents/' + n + '?pageSize=300&key=AIzaSyCdeNdvHGbyCQEjUiUAHCmxcrLKdXw8NTY'
+          var jawaban = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() })
+          jawaban.catch(function () {})
+          window.__awal[n] = { url: url, jawaban: jawaban }
+        })
+      }
+    </script>
+    <link rel="icon" type="image/png" href="/sikas/assets/ikon-192.png" />
+    <link rel="apple-touch-icon" href="/sikas/assets/ikon-192.png" />
+    <script type="module" crossorigin src="/sikas/assets/index-DcuMvxQy.js"></script>
+    <link rel="stylesheet" crossorigin href="/sikas/assets/index-CG9Z9pgT.css">
+  <link rel="manifest" href="/sikas/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/sikas/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
